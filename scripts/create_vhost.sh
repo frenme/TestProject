@@ -1,5 +1,9 @@
 #!/bin/bash
 set -euo pipefail
+if [ "$(id -u)" -ne 0 ]; then
+  echo "error: run as root"
+  exit 1
+fi
 if [ $# -ne 2 ]; then
   echo "usage: create_vhost.sh <name> <domain>"
   exit 1

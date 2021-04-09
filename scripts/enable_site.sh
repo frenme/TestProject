@@ -9,6 +9,14 @@ if [ $# -ne 1 ]; then
   exit 1
 fi
 NAME="$1"
+if ! echo "$NAME" | grep -Eq '^[A-Za-z0-9_-]+$'; then
+  echo "error: bad site name"
+  exit 1
+fi
+if [ ! -f "/etc/apache2/sites-available/${NAME}.conf" ]; then
+  echo "error: missing site"
+  exit 1
+fi
 a2ensite "${NAME}.conf"
 apachectl configtest
 systemctl reload apache2
